@@ -7,7 +7,7 @@
   <meta name="description" content="Meira Cosmetics – קליניקה בוטיק בהרצליה לטיפולי פנים: פיגמנטציה, אנטי-אייג׳ינג, שיקום עור ו-IPL. אבחון אישי וליווי צמוד עד לתוצאה.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Frank+Ruhl+Libre:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Cousine:wght@400;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -39,7 +39,7 @@
     <div class="container header-inner">
       <a class="wordmark" href="#top" aria-label="Meira Cosmetics – חזרה לראש העמוד">
         <span class="wm-name">MEIRA</span>
-        <span class="wm-sub">COSMETICS · HERZLIYA</span>
+        <span class="wm-sub">SKIN AND SOUL CARE</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span class="visually-hidden">פתיחת תפריט</span>
@@ -49,7 +49,7 @@
         <ul>
           <li><a href="#about">על מאירה</a></li>
           <li><a href="#services">טיפולים</a></li>
-          <li><a href="#process">איך זה עובד</a></li>
+          <li><a href="#products">מוצרים</a></li>
           <li><a href="#gallery">מהאינסטגרם</a></li>
           <li><a href="#testimonials">המלצות</a></li>
           <li><a href="#contact" class="nav-cta">קביעת ייעוץ</a></li>
@@ -171,9 +171,67 @@
               <h3>המומלצים שלי לבית</h3>
               <p>שגרת טיפוח ביתית ומוצרים שאני עובדת איתם, בהתאמה אישית, כדי שהתוצאה תישמר.</p>
             </div>
-            <a class="t-link" href="https://wa.link/dj3btv" target="_blank" rel="noopener">לפרטים<span class="visually-hidden"> על המוצרים המומלצים</span></a>
+            <a class="t-link" href="#products">למוצרים<span class="visually-hidden"> המומלצים</span></a>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- המומלצים שלי: מוצרים מהספקים שמאירה עובדת איתם -->
+    <section class="section products" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <p class="label">המומלצים שלי</p>
+            <h2 id="products-title">המוצרים שאני עובדת איתם</h2>
+          </div>
+          <p class="products-intro">מותגים מקצועיים שנמכרים דרך קוסמטיקאיות מוסמכות. אני מתאימה לך את השגרה הנכונה בפגישת הייעוץ.</p>
+        </div>
+        <ul class="product-grid">
+          <li class="product">
+            <div class="product-img"><img src="images/products/noon-cys-brightening.webp" alt="CYS-Brightening Complex של NOON" loading="lazy" width="500" height="600"></div>
+            <p class="product-brand">NOON Aesthetics</p>
+            <h3 dir="ltr">CYS-Brightening Complex</h3>
+            <p class="product-desc">טיפול ביתי בכתמים ובפיגמנטציה עקשנית, על בסיס ציסטאמין 6%.</p>
+          </li>
+          <li class="product">
+            <div class="product-img"><img src="images/products/noon-azelaic-br.webp" alt="Azelaic-Br של NOON" loading="lazy" width="500" height="600"></div>
+            <p class="product-brand">NOON Aesthetics</p>
+            <h3 dir="ltr">Azelaic-Br</h3>
+            <p class="product-desc">חומצה אזלאית בטכנולוגיית DermShield, להבהרה ולאחידות גוון בלי גירוי.</p>
+          </li>
+          <li class="product">
+            <span class="product-tag">רב מכר</span>
+            <div class="product-img"><img src="images/products/biofor-pro-lift.jpg" alt="סרום פרו-ליפט של ביופור" loading="lazy"></div>
+            <p class="product-brand">ביופור</p>
+            <h3>פרו-ליפט</h3>
+            <p class="product-desc">סרום פפטידים וויטמין C לחידוש העור ולהאטת סימני הגיל.</p>
+          </li>
+          <li class="product">
+            <span class="product-tag">רב מכר</span>
+            <div class="product-img"><img src="images/products/biofor-skin-active.jpg" alt="תכשיר לחות סקין אקטיב של ביופור" loading="lazy"></div>
+            <p class="product-brand">ביופור</p>
+            <h3>סקין אקטיב</h3>
+            <p class="product-desc">לחות מחדשת ומשקמת עם פפטידים וסנטלה, לשימוש יומיומי.</p>
+          </li>
+          <li class="product">
+            <span class="product-tag">רב מכר</span>
+            <div class="product-img"><img src="images/products/zingboim-prophecy-serum.png" alt="סרום פרופסי של חוה זינגבוים" loading="lazy" width="800" height="800"></div>
+            <p class="product-brand">חוה זינגבוים</p>
+            <h3>סרום פרופסי</h3>
+            <p class="product-desc">סרום לחות מעודד קולגן, לשיקום מחסום העור ולזוהר מיידי.</p>
+          </li>
+          <li class="product">
+            <span class="product-tag">רב מכר</span>
+            <div class="product-img"><img src="images/products/zingboim-bright-protect-spf50.png" alt="ברייט אנד פרוטקט SPF50 של חוה זינגבוים" loading="lazy" width="800" height="800"></div>
+            <p class="product-brand">חוה זינגבוים</p>
+            <h3>ברייט &amp; פרוטקט SPF50</h3>
+            <p class="product-desc">הגנה מינרלית מהשמש ומקרינת מסכים, עם גוון קל לאיחוד העור.</p>
+          </li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-dark" href="https://wa.link/dj3btv" target="_blank" rel="noopener">להתאמת שגרה אישית</a>
+        </div>
       </div>
     </section>
 
@@ -285,7 +343,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="wordmark wordmark-footer"><span class="wm-name">MEIRA</span><span class="wm-sub">COSMETICS · HERZLIYA</span></p>
+      <p class="wordmark wordmark-footer"><span class="wm-name">MEIRA</span><span class="wm-sub">SKIN AND SOUL CARE</span></p>
       <p class="footer-line">קשובה לעור שלך</p>
       <p class="footer-small">© <span id="year">2026</span> Meira Cosmetics</p>
     </div>
