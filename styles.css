@@ -18,7 +18,7 @@
   --line: rgba(46, 44, 39, 0.12);
 
   --font-body: "Assistant", "Segoe UI", Arial, sans-serif;
-  --font-display: "Cousine", "Courier New", monospace;   /* Hebrew titles, as in Meira's carousels */
+  --font-display: "Heebo", "Assistant", Arial, sans-serif; /* proportional Hebrew titles (monospace Cousine left gaps between letters) */
   --font-brand: "Montserrat", "Helvetica Neue", Arial, sans-serif; /* "ME / SKIN AND SOUL CARE" logo */
 
   --container: 1200px;
@@ -43,7 +43,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.2; margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.2; margin: 0; }
 h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
 h3 { font-size: 1.4rem; font-weight: 400; }
 p { margin: 0 0 1em; }
@@ -59,7 +59,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .label {
   font-size: 0.85rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  
   color: var(--sage-dark);
   margin-bottom: 1.25rem;
 }
@@ -71,7 +71,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
   padding: 0.8rem 2.2rem;
   font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  
   text-decoration: none;
   transition: background-color 0.25s, color 0.25s;
 }
@@ -138,7 +138,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .photo-tag {
   position: absolute;
   top: 1rem; inset-inline-start: 1rem;
-  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em;
+  font-size: 0.75rem; font-weight: 600; 
   color: var(--ink);
   background: rgba(252, 251, 248, 0.9);
   padding: 0.25rem 0.7rem;
@@ -155,7 +155,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .trust { border-bottom: 1px solid var(--line); background: var(--paper); }
 .trust-list { display: grid; grid-template-columns: 1fr 1fr; }
 .trust-list li { padding: 1.5rem 0.5rem; text-align: center; display: grid; gap: 0.15rem; }
-.trust-list strong { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; }
+.trust-list strong { font-family: var(--font-display); font-weight: 500; font-size: 1.02rem; }
 .trust-list span { font-size: 0.92rem; color: var(--muted); }
 
 /* ---------- Sections ---------- */
@@ -174,8 +174,8 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 /* ---------- Statement ---------- */
 .statement { background: var(--sage-light); padding-block: 5rem; text-align: center; }
 .statement blockquote { margin: 0 auto; max-width: 900px; }
-.statement p { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3.2vw, 2.2rem); line-height: 1.45; margin: 0; }
-.statement footer { margin-top: 1.5rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.18em; color: var(--walnut); }
+.statement p { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.4rem, 3.2vw, 2.2rem); line-height: 1.45; margin: 0; }
+.statement footer { margin-top: 1.5rem; font-size: 0.85rem; font-weight: 600; color: var(--walnut); }
 
 /* ---------- Treatments ---------- */
 .treatments { border-top: 1px solid var(--ink); }
@@ -206,11 +206,11 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .product:hover .product-img img { transform: scale(1.04); }
 .product-tag {
   position: absolute; top: 0.75rem; inset-inline-start: 0.75rem; z-index: 1;
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+  font-size: 0.72rem; font-weight: 700; 
   background: var(--paper); color: var(--ink);
   padding: 0.2rem 0.6rem;
 }
-.product-brand { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; color: var(--sage-dark); margin: 0 0 0.3rem; }
+.product-brand { font-size: 0.78rem; font-weight: 600; color: var(--sage-dark); margin: 0 0 0.3rem; }
 .product h3 { font-size: 1.05rem; }
 .product h3[dir="ltr"], .product-brand { text-align: right; }
 .product-desc { color: var(--muted); font-size: 0.98rem; line-height: 1.6; margin: 0.5rem 0 0; }
@@ -243,14 +243,14 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .testimonial { margin: 0; border-top: 1px solid var(--ink); padding-top: 1.5rem; }
 .testimonial blockquote { margin: 0 0 1.25rem; }
 .testimonial blockquote p { font-family: var(--font-display); font-size: 1.1rem; font-weight: 400; line-height: 1.65; margin: 0; }
-.testimonial figcaption { font-size: 0.85rem; letter-spacing: 0.12em; color: var(--sage-dark); }
+.testimonial figcaption { font-size: 0.85rem; color: var(--sage-dark); }
 
 /* ---------- Contact ---------- */
 .contact-grid { display: grid; gap: 3rem; }
 .contact-intro > p:not(.label) { color: var(--muted); max-width: 38ch; margin-top: 1.5rem; }
 .contact-list { margin: 0; border-top: 1px solid var(--ink); }
 .contact-list div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
-.contact-list dt { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; color: var(--walnut); padding-top: 0.2rem; }
+.contact-list dt { font-size: 0.85rem; font-weight: 600; color: var(--walnut); padding-top: 0.2rem; }
 .contact-list dd { margin: 0; }
 .contact-list a { text-decoration: none; border-bottom: 1px solid var(--greige); }
 .contact-list a:hover { color: var(--walnut); }
