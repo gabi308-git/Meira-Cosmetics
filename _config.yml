@@ -1,0 +1,4 @@
+# GitHub Pages: internal notes are not published on the site
+exclude:
+  - README.md
+  - DESIGN.md
