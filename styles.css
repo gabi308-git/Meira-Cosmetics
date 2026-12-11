@@ -308,13 +308,10 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
   .site-nav .nav-cta { background: var(--ink); color: var(--cream); padding: 0.6rem 1.4rem; font-weight: 600; }
   .site-nav .nav-cta:hover { background: var(--sage-dark); color: var(--cream); }
 
-  /* Framed square photo instead of a full-height half-screen bleed */
-  .hero { grid-template-columns: 7fr 5fr; align-items: center; padding-block: 3.5rem; }
-  .hero-media {
-    order: 2; min-height: 0; aspect-ratio: 1; width: 100%; max-width: 480px;
-    justify-self: end; margin-inline-end: clamp(2rem, 5vw, 5rem);
-  }
-  .hero-media img { object-position: 50% 50%; }
+  /* Photo takes exactly half the page width; height follows a calm 5:4 ratio */
+  .hero { grid-template-columns: 1fr 1fr; align-items: center; }
+  .hero-media { order: 2; min-height: 0; width: 100%; aspect-ratio: 5 / 4; max-height: 78vh; }
+  .hero-media img { object-position: 50% 60%; }
   .hero-panel { order: 1; align-self: center; padding: 4rem clamp(2rem, 6vw, 6rem); }
 
   .section { padding-block: 8rem; }
