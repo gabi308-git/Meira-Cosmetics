@@ -1,7 +1,65 @@
-// All-products page: brand chips, skin-need filter, search and a product dialog.
+// Products: a pop-up card for any <button class="product-open" data-product="name"> (home + products page),
+// plus the all-products catalog (brand chips, skin-need filter, search) when #grid exists.
 (function () {
   var products = window.MEIRA_PRODUCTS || [];
   var brands = window.MEIRA_BRANDS || {};
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function findProduct(name) {
+    for (var i = 0; i < products.length; i++) if (products[i].name === name) return products[i];
+    return null;
+  }
+
+  // ---------- Product pop-up ----------
+  var dialog = el('dialog', 'product-dialog');
+  dialog.id = 'product-dialog';
+  dialog.setAttribute('aria-labelledby', 'pd-name');
+  dialog.innerHTML =
+    '<button class="pd-close" type="button" aria-label="סגירה">×</button>' +
+    '<div class="pd-img"><img id="pd-img" alt=""></div>' +
+    '<div class="pd-body">' +
+      '<p class="product-brand" id="pd-brand"></p>' +
+      '<h2 id="pd-name" dir="ltr"></h2>' +
+      '<p class="pd-code" id="pd-code" dir="ltr"></p>' +
+      '<p class="pd-desc" id="pd-desc"></p>' +
+      '<ul class="pd-needs" id="pd-needs"></ul>' +
+      '<a class="btn btn-dark" href="https://wa.link/dj3btv" target="_blank" rel="noopener">לשאלה על המוצר בוואטסאפ</a>' +
+    '</div>';
+  document.body.appendChild(dialog);
+
+  function openProduct(p) {
+    var img = document.getElementById('pd-img');
+    img.src = 'images/products/' + p.img;
+    img.alt = p.name + ' של ' + brands[p.brand];
+    document.getElementById('pd-brand').textContent = brands[p.brand];
+    document.getElementById('pd-name').textContent = p.name;
+    var code = document.getElementById('pd-code');
+    code.textContent = p.code; code.hidden = !p.code;
+    document.getElementById('pd-desc').textContent = p.desc;
+    var needs = document.getElementById('pd-needs');
+    needs.textContent = '';
+    p.needs.forEach(function (n) { needs.appendChild(el('li', '', n)); });
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  }
+  function closeDialog() { if (dialog.close) dialog.close(); else dialog.removeAttribute('open'); }
+  dialog.querySelector('.pd-close').addEventListener('click', closeDialog);
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) closeDialog(); });
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.product-open');
+    if (!btn) return;
+    var p = findProduct(btn.dataset.product);
+    if (p) openProduct(p);
+  });
+
+  // ---------- All-products catalog ----------
   var grid = document.getElementById('grid');
   if (!grid) return;
 
@@ -10,20 +68,16 @@
   var chipRow = document.getElementById('brand-chips');
   var count = document.getElementById('count');
   var empty = document.getElementById('empty');
-  var dialog = document.getElementById('product-dialog');
   var state = { brand: '', need: '', text: '' };
 
-  // Brand chips: "הכל" + one per brand that has products
-  // Fixed order (Object.keys would put the numeric key "2080" first)
+  // Brand chips in a fixed order (Object.keys would put the numeric key "2080" first)
   var brandKeys = ['noon', 'biofor', '2080', 'zingboim'].filter(function (b) {
     return products.some(function (p) { return p.brand === b; });
   });
   [''].concat(brandKeys).forEach(function (b) {
-    var btn = document.createElement('button');
+    var btn = el('button', 'chip', b ? brands[b] : 'כל המותגים');
     btn.type = 'button';
-    btn.className = 'chip';
     btn.dataset.brand = b;
-    btn.textContent = b ? brands[b] : 'כל המותגים';
     btn.setAttribute('aria-pressed', b === '' ? 'true' : 'false');
     chipRow.appendChild(btn);
   });
@@ -44,8 +98,8 @@
   needOrder.concat(Object.keys(allNeeds)).forEach(function (n) {
     if (!allNeeds[n]) return;
     delete allNeeds[n];
-    var o = document.createElement('option');
-    o.value = n; o.textContent = n;
+    var o = el('option', '', n);
+    o.value = n;
     needSel.appendChild(o);
   });
   needSel.addEventListener('change', function () { state.need = needSel.value; render(); });
@@ -61,18 +115,11 @@
     return true;
   }
 
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text) n.textContent = text;
-    return n;
-  }
-
-  function card(p, i) {
+  function card(p) {
     var li = el('li', 'product');
     var btn = el('button', 'product-open');
     btn.type = 'button';
-    btn.dataset.index = i;
+    btn.dataset.product = p.name;
     if (p.tag) btn.appendChild(el('span', 'product-tag', p.tag));
     var box = el('div', 'product-img');
     var img = document.createElement('img');
@@ -93,39 +140,14 @@
   function render() {
     grid.textContent = '';
     var shown = 0;
-    products.forEach(function (p, i) {
+    products.forEach(function (p) {
       if (!matches(p)) return;
-      grid.appendChild(card(p, i));
+      grid.appendChild(card(p));
       shown++;
     });
     count.textContent = shown === products.length ? products.length + ' מוצרים' : 'מוצגים ' + shown + ' מתוך ' + products.length + ' מוצרים';
     empty.hidden = shown !== 0;
   }
-
-  // Product dialog
-  grid.addEventListener('click', function (e) {
-    var btn = e.target.closest('.product-open');
-    if (!btn) return;
-    var p = products[+btn.dataset.index];
-    document.getElementById('pd-img').src = 'images/products/' + p.img;
-    document.getElementById('pd-img').alt = p.name + ' של ' + brands[p.brand];
-    document.getElementById('pd-brand').textContent = brands[p.brand];
-    document.getElementById('pd-name').textContent = p.name;
-    var code = document.getElementById('pd-code');
-    code.textContent = p.code; code.hidden = !p.code;
-    document.getElementById('pd-desc').textContent = p.desc;
-    var needs = document.getElementById('pd-needs');
-    needs.textContent = '';
-    p.needs.forEach(function (n) { needs.appendChild(el('li', '', n)); });
-    if (typeof dialog.showModal === 'function') {
-      dialog.showModal();
-    } else {
-      dialog.setAttribute('open', '');
-    }
-  });
-  function closeDialog() { if (dialog.close) dialog.close(); else dialog.removeAttribute('open'); }
-  dialog.querySelector('.pd-close').addEventListener('click', closeDialog);
-  dialog.addEventListener('click', function (e) { if (e.target === dialog) closeDialog(); });
 
   render();
 })();
