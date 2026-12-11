@@ -119,3 +119,12 @@
 
   update();
 })();
+
+// Treatments grid: if a tile's photo is missing, hide the broken image and keep the soft brand colour
+(function () {
+  document.querySelectorAll('.t-tile img').forEach(function (img) {
+    function drop() { img.remove(); }
+    img.addEventListener('error', drop);
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) drop();
+  });
+})();

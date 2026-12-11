@@ -189,19 +189,50 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .statement footer { margin-top: 1.5rem; font-size: 0.85rem; font-weight: 600; color: var(--walnut); }
 
 /* ---------- Treatments ---------- */
-.treatments { border-top: 1px solid var(--ink); }
-.treatment {
-  display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  gap: 0.5rem 1rem;
-  padding: 2rem 0;
-  border-bottom: 1px solid var(--line);
+/* Treatments: full-width photo grid, name over each photo */
+.services { padding-bottom: 0; }
+.services .section-head { margin-bottom: 2.5rem; }
+.t-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--paper); }
+.t-tile a {
+  position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden;
+  background: linear-gradient(160deg, var(--sand), var(--sage-light)); color: #fff; text-decoration: none;
 }
-.treatment:last-child { border-bottom: 0; }
-.t-num { font-family: var(--font-brand); font-weight: 300; color: var(--walnut); font-size: 1rem; padding-top: 0.35rem; }
-.t-body p { color: var(--muted); margin: 0.6rem 0 0; max-width: 52ch; }
-.t-link { grid-column: 2; justify-self: start; font-size: 0.95rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--greige); margin-top: 0.75rem; }
-.t-link:hover { color: var(--walnut); border-color: var(--walnut); }
+.t-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transition: transform 0.9s cubic-bezier(.2,.7,.2,1); }
+.t-tile a::after { /* soft shade so the white text is always readable */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(30, 28, 24, 0.55) 0%, rgba(30, 28, 24, 0.12) 45%, rgba(30, 28, 24, 0.08) 100%);
+  transition: background-color 0.4s;
+}
+.t-text {
+  position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 1rem; gap: 0.5rem;
+}
+.t-text h3 {
+  color: #fff; font-family: var(--font-display); font-weight: 500; font-size: clamp(1rem, 3.6vw, 1.45rem);
+  letter-spacing: 0.02em; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25); margin: 0;
+}
+.t-text p { display: none; }
+.t-more {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; padding: 0.3rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.7); color: #fff;
+}
+.t-tile a:hover img, .t-tile a:focus-visible img { transform: scale(1.05); }
+.t-tile a:focus-visible { outline: 3px solid var(--walnut); outline-offset: -3px; }
+@media (min-width: 700px) {
+  .t-grid { grid-template-columns: repeat(3, 1fr); }
+  .t-tile a { aspect-ratio: 1; }
+  .t-text p {
+    display: block; max-width: 30ch; margin: 0; color: rgba(255, 255, 255, 0.92); font-size: 0.95rem; line-height: 1.55;
+    max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.5s ease, opacity 0.4s ease;
+  }
+  .t-more { opacity: 0; transform: translateY(6px); transition: opacity 0.4s, transform 0.4s; }
+  .t-tile a:hover::after, .t-tile a:focus-visible::after { background-color: rgba(30, 28, 24, 0.3); }
+  .t-tile a:hover .t-text p, .t-tile a:focus-visible .t-text p { max-height: 8em; opacity: 1; }
+  .t-tile a:hover .t-more, .t-tile a:focus-visible .t-more { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-tile img, .t-text p, .t-more { transition: none; }
+}
 
 /* ---------- Products ---------- */
 .products { background: var(--sage-light); }
@@ -467,9 +498,6 @@ a.contact-value::after { content: ""; position: absolute; inset: 0; } /* the who
   .pd-body { align-self: center; padding: 2rem 2rem 1.75rem; }
   .steps { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
   .testimonials { grid-template-columns: repeat(3, 1fr); }
-  .treatments { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; border-top: 0; }
-  .treatment { border-top: 1px solid var(--line); border-bottom: 0; }
-  .treatment:nth-child(-n+2) { border-top-color: var(--ink); }
 }
 
 /* ---------- Desktop ---------- */

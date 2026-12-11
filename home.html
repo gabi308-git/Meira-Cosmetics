@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Heebo:wght@400;500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="canonical" href="https://mebymeira.co.il/home">
-  <link rel="stylesheet" href="styles.css?v=20261211k">
+  <link rel="stylesheet" href="styles.css?v=20261211l">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -203,64 +203,77 @@
       </div>
     </section>
 
-    <!-- טיפולים -->
+    <!-- טיפולים: photo grid. Images go in images/treatments/ (vertical 4:5, about 1200×1500, face in the middle).
+         Until an image exists the tile shows a soft brand colour. Each tile opens WhatsApp with a ready message. -->
     <section class="section services" id="services" aria-labelledby="services-title">
       <div class="container">
         <div class="section-head">
           <p class="label">טיפולים</p>
           <h2 id="services-title">טיפול לפי מה שהעור שלך צריך</h2>
         </div>
-        <ol class="treatments">
-          <li class="treatment">
-            <span class="t-num" aria-hidden="true">01</span>
-            <div class="t-body">
+      </div>
+      <ul class="t-grid">
+        <li class="t-tile">
+          <a href="https://wa.me/972543070902?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%90%D7%99%D7%A8%D7%94%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20%D7%91%D7%A4%D7%99%D7%92%D7%9E%D7%A0%D7%98%D7%A6%D7%99%D7%94" target="_blank" rel="noopener">
+            <img src="images/treatments/pigmentation.jpg" alt="" loading="lazy" width="1200" height="1500">
+            <div class="t-text">
               <h3>פיגמנטציה ואחידות גוון</h3>
               <p>כתמי שמש, כתמי הריון ואי-אחידות בגוון. הבהרה מדורגת ומבוקרת, תוך שמירה על בריאות העור.</p>
+              <span class="t-more">לפרטים</span>
             </div>
-            <a class="t-link" href="https://wa.link/dj3btv" target="_blank" rel="noopener">לפרטים<span class="visually-hidden"> על טיפול בפיגמנטציה</span></a>
-          </li>
-          <li class="treatment">
-            <span class="t-num" aria-hidden="true">02</span>
-            <div class="t-body">
+          </a>
+        </li>
+        <li class="t-tile">
+          <a href="https://wa.me/972543070902?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%90%D7%99%D7%A8%D7%94%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99%20%D7%90%D7%A0%D7%98%D7%99-%D7%90%D7%99%D7%99%D7%92%D7%B3%D7%99%D7%A0%D7%92" target="_blank" rel="noopener">
+            <img src="images/treatments/anti-aging.jpg" alt="" loading="lazy" width="1200" height="1500">
+            <div class="t-text">
               <h3>אנטי-אייג׳ינג</h3>
               <p>שיפור מוצקות וגמישות, החלקת קמטוטים וחידוש מרקם העור, למראה רענן וטבעי.</p>
+              <span class="t-more">לפרטים</span>
             </div>
-            <a class="t-link" href="https://wa.link/dj3btv" target="_blank" rel="noopener">לפרטים<span class="visually-hidden"> על טיפולי אנטי-אייג׳ינג</span></a>
-          </li>
-          <li class="treatment">
-            <span class="t-num" aria-hidden="true">03</span>
-            <div class="t-body">
-              <h3>שיקום עור</h3>
+          </a>
+        </li>
+        <li class="t-tile">
+          <a href="https://wa.me/972543070902?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%90%D7%99%D7%A8%D7%94%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A7%D7%95%D7%9D%20%D7%A2%D7%95%D7%A8" target="_blank" rel="noopener">
+            <img src="images/treatments/skin-repair.jpg" alt="" loading="lazy" width="1200" height="1500">
+            <div class="t-text">
+              <h3>שיקום עור ואקנה</h3>
               <p>עור רגיש, אקנה וסימנים אחרי אקנה. איזון והרגעה, ובנייה מחדש של מחסום העור.</p>
+              <span class="t-more">לפרטים</span>
             </div>
-            <a class="t-link" href="https://wa.link/dj3btv" target="_blank" rel="noopener">לפרטים<span class="visually-hidden"> על שיקום עור</span></a>
-          </li>
-          <li class="treatment">
-            <span class="t-num" aria-hidden="true">04</span>
-            <div class="t-body">
+          </a>
+        </li>
+        <li class="t-tile">
+          <a href="https://wa.me/972543070902?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%90%D7%99%D7%A8%D7%94%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%D7%99%20IPL" target="_blank" rel="noopener">
+            <img src="images/treatments/ipl.jpg" alt="" loading="lazy" width="1200" height="1500">
+            <div class="t-text">
               <h3>טיפולי IPL</h3>
               <p>טכנולוגיית אור לטיפול בכתמים, בנימים ובמרקם העור, בהתאמה לסוג העור.</p>
+              <span class="t-more">לפרטים</span>
             </div>
-            <a class="t-link" href="https://wa.link/dj3btv" target="_blank" rel="noopener">לפרטים<span class="visually-hidden"> על טיפולי IPL</span></a>
-          </li>
-          <li class="treatment">
-            <span class="t-num" aria-hidden="true">05</span>
-            <div class="t-body">
+          </a>
+        </li>
+        <li class="t-tile">
+          <a href="https://wa.me/972543070902?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%90%D7%99%D7%A8%D7%94%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20%D7%A4%D7%A0%D7%99%D7%9D%20%D7%90%D7%A8%D7%95%D7%9E%D7%AA%D7%A8%D7%A4%D7%99" target="_blank" rel="noopener">
+            <img src="images/treatments/aromatherapy.jpg" alt="" loading="lazy" width="1200" height="1500">
+            <div class="t-text">
               <h3>טיפול פנים ארומתרפי</h3>
               <p>ניקוי עמוק, עיסוי פנים ושמנים ארומתרפיים. טיפול שמחזיר לעור את הזוהר, ולך את השקט.</p>
+              <span class="t-more">לפרטים</span>
             </div>
-            <a class="t-link" href="https://wa.link/dj3btv" target="_blank" rel="noopener">לפרטים<span class="visually-hidden"> על טיפול פנים ארומתרפי</span></a>
-          </li>
-          <li class="treatment">
-            <span class="t-num" aria-hidden="true">06</span>
-            <div class="t-body">
+          </a>
+        </li>
+        <li class="t-tile">
+          <a href="#products">
+            <img src="images/treatments/home-care.jpg" alt="" loading="lazy" width="1200" height="1500">
+            <div class="t-text">
               <h3>המומלצים שלי לבית</h3>
               <p>שגרת טיפוח ביתית ומוצרים שאני עובדת איתם, בהתאמה אישית, כדי שהתוצאה תישמר.</p>
+              <span class="t-more">למוצרים</span>
             </div>
-            <a class="t-link" href="#products">למוצרים<span class="visually-hidden"> המומלצים</span></a>
-          </li>
-        </ol>
-      </div>
+          </a>
+        </li>
+      </ul>
     </section>
 
     <!-- המומלצים שלי: מוצרים מהספקים שמאירה עובדת איתם -->
@@ -527,8 +540,8 @@
     <svg aria-hidden="true"><use href="#i-wa"/></svg>
   </a>
 
-  <script src="script.js?v=20261211k" defer></script>
-  <script src="products-data.js?v=20261211k" defer></script>
-  <script src="products.js?v=20261211k" defer></script>
+  <script src="script.js?v=20261211l" defer></script>
+  <script src="products-data.js?v=20261211l" defer></script>
+  <script src="products.js?v=20261211l" defer></script>
 </body>
 </html>
