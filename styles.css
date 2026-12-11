@@ -221,6 +221,9 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
   background: var(--paper); color: var(--ink);
   padding: 0.2rem 0.6rem;
 }
+@media (max-width: 699px) {
+  .product-tag { top: 0; inset-inline-start: 0; font-size: 0.64rem; padding: 0.15rem 0.45rem; }
+}
 .product-brand { font-size: 0.78rem; font-weight: 600; color: var(--sage-dark); margin: 0 0 0.3rem; }
 .product h3 { font-size: 1.05rem; }
 .product h3[dir="ltr"], .product-brand { text-align: right; }
@@ -248,6 +251,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .need-title { margin: 0; font-size: 0.85rem; font-weight: 700; color: var(--sage-dark); }
 .chip-need { background: var(--paper); }
 .solution-title { text-align: center; margin-top: 2.5rem; }
+.solution-more { text-align: center; margin: 1.5rem 0 0; }
 .solution-links { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 0; padding: 0; list-style: none; }
 .solution-links a { text-decoration: none; color: inherit; display: inline-block; }
 .need-select { display: flex; align-items: center; gap: 0.75rem; font-size: 0.95rem; color: var(--muted); }
