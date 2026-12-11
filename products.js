@@ -3,6 +3,8 @@
 (function () {
   var products = window.MEIRA_PRODUCTS || [];
   var brands = window.MEIRA_BRANDS || {};
+  var WA_PHONE = '972543070902';  // 054-307-0902
+  var WA_BRAND = { noon: 'NOON Aesthetics', biofor: 'ביופור', '2080': '2080', zingboim: 'חוה זינגבוים' };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -28,8 +30,12 @@
       '<h2 id="pd-name" dir="ltr"></h2>' +
       '<p class="pd-code" id="pd-code" dir="ltr"></p>' +
       '<p class="pd-desc" id="pd-desc"></p>' +
-      '<ul class="pd-needs" id="pd-needs"></ul>' +
-      '<a class="btn btn-dark" href="https://wa.link/dj3btv" target="_blank" rel="noopener">לשאלה על המוצר בוואטסאפ</a>' +
+      '<div class="pd-actives" id="pd-actives-wrap">' +
+        '<h3 class="pd-sub">רכיבים פעילים</h3>' +
+        '<p id="pd-actives"></p>' +
+      '</div>' +
+      '<ul class="pd-needs" id="pd-needs" aria-label="מתאים ל"></ul>' +
+      '<a class="btn btn-dark" id="pd-wa" href="https://wa.link/dj3btv" target="_blank" rel="noopener">לשאלה על המוצר בוואטסאפ</a>' +
     '</div>';
   document.body.appendChild(dialog);
 
@@ -45,6 +51,12 @@
     var needs = document.getElementById('pd-needs');
     needs.textContent = '';
     p.needs.forEach(function (n) { needs.appendChild(el('li', '', n)); });
+    var actives = p.actives || [];
+    document.getElementById('pd-actives-wrap').hidden = actives.length === 0;
+    document.getElementById('pd-actives').textContent = actives.join(' · ');
+    // WhatsApp with a ready-made message about this product
+    var msg = 'היי מאירה, אשמח לקבל פרטים על ' + p.name + ' של ' + (WA_BRAND[p.brand] || brands[p.brand]);
+    document.getElementById('pd-wa').href = 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(msg);
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
   }
@@ -64,7 +76,6 @@
   if (!grid) return;
 
   var q = document.getElementById('q');
-  var needSel = document.getElementById('need');
   var chipRow = document.getElementById('brand-chips');
   var count = document.getElementById('count');
   var empty = document.getElementById('empty');
@@ -91,25 +102,39 @@
     render();
   });
 
-  // Skin-need options, in a fixed sensible order
-  var needOrder = ['אנטי־אייג׳ינג', 'הבהרה ואחידות', 'עור שמן ואקנה', 'הרגעה ורגישות', 'לחות', 'פילינג וחידוש', 'ניקוי', 'הגנה מהשמש', 'אזור העיניים', 'ערכות'];
+  // Solution tags (across all suppliers), in a fixed order
+  var needOrder = ['פיגמנטציה וכתמים', 'הבהרה וזוהר', 'אקנה', 'עור שמן', 'אנטי־אייג׳ינג', 'רגישות ואדמומיות', 'לחות ויובש', 'פילינג וחידוש', 'צלקות ומרקם', 'נקבוביות', 'ניקוי', 'הגנה מהשמש', 'אזור העיניים', 'ערכות'];
+  var needRow = document.getElementById('need-chips');
   var allNeeds = {};
   products.forEach(function (p) { p.needs.forEach(function (n) { allNeeds[n] = true; }); });
-  needOrder.concat(Object.keys(allNeeds)).forEach(function (n) {
-    if (!allNeeds[n]) return;
-    delete allNeeds[n];
-    var o = el('option', '', n);
-    o.value = n;
-    needSel.appendChild(o);
+  var needList = needOrder.filter(function (n) { return allNeeds[n]; })
+    .concat(Object.keys(allNeeds).filter(function (n) { return needOrder.indexOf(n) === -1; }));
+  var fromUrl = new URLSearchParams(location.search).get('need') || '';
+  if (needList.indexOf(fromUrl) !== -1) state.need = fromUrl;
+  [''].concat(needList).forEach(function (n) {
+    var btn = el('button', 'chip chip-need', n || 'הכל');
+    btn.type = 'button';
+    btn.dataset.need = n;
+    btn.setAttribute('aria-pressed', String(n === state.need));
+    needRow.appendChild(btn);
   });
-  needSel.addEventListener('change', function () { state.need = needSel.value; render(); });
+  needRow.addEventListener('click', function (e) {
+    var btn = e.target.closest('.chip');
+    if (!btn) return;
+    state.need = btn.dataset.need;
+    needRow.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === btn)); });
+    var u = new URL(location.href);
+    if (state.need) u.searchParams.set('need', state.need); else u.searchParams.delete('need');
+    history.replaceState(null, '', u);
+    render();
+  });
   q.addEventListener('input', function () { state.text = q.value.trim().toLowerCase(); render(); });
 
   function matches(p) {
     if (state.brand && p.brand !== state.brand) return false;
     if (state.need && p.needs.indexOf(state.need) === -1) return false;
     if (state.text) {
-      var hay = [p.name, p.code, p.desc, brands[p.brand], p.needs.join(' ')].join(' ').toLowerCase();
+      var hay = [p.name, p.code, p.desc, brands[p.brand], p.needs.join(' '), (p.actives || []).join(' ')].join(' ').toLowerCase();
       if (hay.indexOf(state.text) === -1) return false;
     }
     return true;

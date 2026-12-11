@@ -58,13 +58,13 @@
         <div class="filters" role="search">
           <label class="search">
             <span class="visually-hidden">חיפוש מוצר</span>
-            <input id="q" type="search" placeholder="חיפוש מוצר, רכיב או צורך…" autocomplete="off">
+            <input id="q" type="search" placeholder="חיפוש מוצר או רכיב (למשל רטינול)…" autocomplete="off">
           </label>
           <div class="chip-row" role="group" aria-label="סינון לפי מותג" id="brand-chips"></div>
-          <label class="need-select">
-            <span>צורך העור</span>
-            <select id="need"><option value="">הכל</option></select>
-          </label>
+          <div class="need-block">
+            <p class="need-title">חיפוש לפי פתרון</p>
+            <div class="chip-row need-chips" role="group" aria-label="סינון לפי פתרון" id="need-chips"></div>
+          </div>
         </div>
 
         <p class="catalog-count" id="count" aria-live="polite"></p>
