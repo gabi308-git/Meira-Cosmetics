@@ -146,7 +146,8 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 
 /* ---------- Hero ---------- */
 .hero { display: grid; background: var(--cream); }
-.hero-media { min-height: 36vh; }
+.hero-media { position: relative; min-height: 36vh; overflow: hidden; background: var(--sand); }
+.hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
 .hero-panel { padding: 2.25rem 1.5rem 3.5rem; }
 .hero h1 { font-size: clamp(2.5rem, 8vw, 4.4rem); line-height: 1.15; }
 .hero-tagline { font-size: 1.2rem; color: var(--muted); max-width: 34ch; margin-top: 1.75rem; }
