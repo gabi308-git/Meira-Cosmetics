@@ -22,6 +22,7 @@ Meira is a professional cosmetician (facial skin-care specialist), aromatherapis
 - טיפולי IPL: טכנולוגיית אור לכתמים, נימים ומרקם העור
 - טיפול פנים ארומתרפי: ניקוי עמוק, עיסוי פנים ושמנים ארומתרפיים
 - התאמת שגרת טיפוח ביתית ומוצרים מקצועיים
+- גיפט קארד דיגיטלי ממותג, למימוש בטיפולים או במוצרים בקליניקה. מזמינים בוואטסאפ: https://mebymeira.co.il/home#gift
 
 ## מוצרים מקצועיים בקליניקה
 
@@ -33,5 +34,5 @@ Meira is a professional cosmetician (facial skin-care specialist), aromatherapis
 
 ## עמודים
 
-- [דף הבית](https://mebymeira.co.il/home): על מאירה, טיפולים, איך זה עובד, המלצות לקוחות, שאלות נפוצות ויצירת קשר
+- [דף הבית](https://mebymeira.co.il/home): על מאירה, טיפולים, איך זה עובד, המלצות לקוחות, גיפט קארד ויצירת קשר
 - [כל המוצרים](https://mebymeira.co.il/products.html): קטלוג המוצרים עם חיפוש לפי מותג, רכיב ומטרה (פיגמנטציה, אקנה, אנטי-אייג׳ינג ועוד)

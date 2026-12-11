@@ -332,21 +332,84 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .testimonial blockquote p { font-family: var(--font-display); font-size: 1.1rem; font-weight: 400; line-height: 1.65; margin: 0; }
 .testimonial figcaption { font-size: 0.85rem; color: var(--sage-dark); }
 
-/* ---------- FAQ ---------- */
-.faq-section + .contact { padding-top: 1.5rem; }
-.faq { max-width: 820px; border-top: 1px solid var(--ink); }
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary {
-  cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  padding: 1.15rem 0; font-family: var(--font-display); font-weight: 500; font-size: 1.05rem;
+/* ---------- Gift card ---------- */
+.gift-section { background: var(--sand); overflow: hidden; }
+.gift-grid { display: grid; gap: 3rem; align-items: center; }
+.gift-lead { color: var(--muted); max-width: 46ch; margin: 1.25rem 0 0; }
+
+.gift-form { display: grid; gap: 1.1rem; margin-top: 2rem; max-width: 460px; }
+.gift-field { display: grid; gap: 0.4rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+.gift-field > span, .gift-field legend { font-size: 0.85rem; font-weight: 700; color: var(--sage-dark); padding: 0; margin-bottom: 0.4rem; }
+.gift-field small { font-weight: 400; color: var(--muted); }
+.gift-form input, .gift-form textarea {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--line); padding: 0.75rem 1rem; border-radius: 0;
 }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-family: var(--font-brand); font-weight: 300; font-size: 1.4rem; line-height: 1; color: var(--sage-dark); transition: transform 0.2s; }
-.faq details[open] summary::after { transform: rotate(45deg); }
-.faq summary:focus-visible { outline: 2px solid var(--walnut); outline-offset: 2px; }
-.faq details p { margin: 0 0 1.25rem; color: var(--muted); max-width: 65ch; }
-.faq details a { color: inherit; }
-.faq a[href^="tel:"], .faq span[dir="ltr"] { white-space: nowrap; }
+.gift-form textarea { resize: vertical; min-height: 3.2rem; }
+.gift-form input:focus, .gift-form textarea:focus { outline: 2px solid var(--sage-dark); outline-offset: 1px; }
+.gift-amounts .chip { background: var(--paper); min-width: 4.5rem; }
+.gift-amounts .chip[aria-pressed="true"] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.gift-other { display: block; margin-top: 0.5rem; max-width: 220px; }
+.gift-other[hidden] { display: none; }
+.gift-error { margin: 0; color: #8A3B2E; font-size: 0.9rem; }
+.gift-submit { justify-self: start; }
+.gift-note { margin: -0.25rem 0 0; font-size: 0.85rem; color: var(--muted); }
+
+/* The card: deep ink with a warm sheen, fine inset frame, line-art sprig */
+.gift-stage { display: grid; justify-items: center; gap: 1.25rem; perspective: 1200px; }
+.gift-card {
+  position: relative; width: min(100%, 440px); aspect-ratio: 1.586; overflow: hidden;
+  border-radius: 18px; color: #F2EEE6; padding: 1.4rem 1.6rem;
+  display: grid; grid-template-rows: auto 1fr auto;
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgba(214, 196, 160, 0.22), transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, rgba(169, 174, 149, 0.20), transparent 60%),
+    linear-gradient(135deg, #34312B 0%, #26241F 55%, #3A2E24 100%);
+  box-shadow: 0 30px 60px -25px rgba(46, 44, 39, 0.55), 0 10px 20px -10px rgba(46, 44, 39, 0.35);
+  transform: rotateX(4deg) rotateY(-8deg) rotateZ(-1.5deg);
+  transition: transform 0.6s cubic-bezier(.2,.7,.2,1);
+}
+.gift-card::before { /* thin champagne frame */
+  content: ""; position: absolute; inset: 10px; border: 1px solid rgba(214, 196, 160, 0.45); border-radius: 12px; pointer-events: none;
+}
+.gift-card::after { /* soft light sweep */
+  content: ""; position: absolute; inset: -40%; pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.10) 50%, transparent 60%);
+  transform: translateX(-30%); transition: transform 1.2s ease;
+}
+.gift-stage:hover .gift-card { transform: rotateX(0) rotateY(0) rotateZ(0); }
+.gift-stage:hover .gift-card::after { transform: translateX(30%); }
+.gift-sprig {
+  position: absolute; width: 34%; height: 90%; inset-block-end: -8%; inset-inline-start: -4%;
+  color: rgba(214, 196, 160, 0.30); transform: rotate(-18deg); pointer-events: none;
+}
+.gc-top { display: flex; justify-content: space-between; align-items: baseline; position: relative; }
+.gc-kicker { font-family: var(--font-brand); font-size: 0.68rem; letter-spacing: 0.38em; color: #D6C4A0; direction: ltr; }
+.gc-amount { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.3rem, 4.5vw, 1.75rem); color: #F2EEE6; }
+.gc-brand { display: grid; justify-items: center; align-content: center; direction: ltr; position: relative; }
+.gc-me { font-family: var(--font-brand); font-weight: 300; font-size: clamp(2.6rem, 10vw, 3.6rem); letter-spacing: 0.22em; margin-right: -0.22em; line-height: 1; }
+.gc-sub { font-family: var(--font-brand); font-size: clamp(0.5rem, 1.6vw, 0.62rem); letter-spacing: 0.4em; margin-right: -0.4em; color: #D6C4A0; margin-top: 0.6rem; }
+.gc-bottom { display: flex; justify-content: space-between; align-items: end; gap: 1rem; position: relative; font-size: 0.95rem; }
+.gc-bottom small { display: block; font-size: 0.66rem; letter-spacing: 0.08em; color: #D6C4A0; margin-bottom: 0.1rem; }
+.gc-bottom b { font-weight: 500; font-family: var(--font-display); overflow-wrap: anywhere; }
+.gc-from { text-align: left; }
+.gc-from[hidden] { display: none; }
+.gc-note-preview {
+  margin: 0; max-width: 380px; text-align: center; font-family: var(--font-display); font-size: 1rem;
+  color: var(--ink); line-height: 1.6; overflow-wrap: anywhere;
+}
+.gc-note-preview::before { content: "״"; }
+.gc-note-preview::after { content: "״"; }
+.gc-note-preview[hidden] { display: none; }
+@media (min-width: 1000px) {
+  .gift-grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
+}
+@media (max-width: 999px) {
+  .gift-stage { order: -1; } /* card first on mobile/tablet */
+}
+@media (prefers-reduced-motion: reduce) {
+  .gift-card, .gift-card::after { transition: none; }
+}
 
 /* ---------- Contact ---------- */
 .contact-grid { display: grid; gap: 3rem; }
