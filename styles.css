@@ -518,6 +518,16 @@ a.contact-value::after { content: ""; position: absolute; inset: 0; } /* the who
   .hero-media video { object-position: 50% 40%; }
   .hero-panel { order: 1; align-self: center; padding: 4rem clamp(2rem, 6vw, 6rem); }
 
+  /* Hero video on desktop: wider area, whole vertical frame visible, soft blurred fill at the sides */
+  .hero:has(.hero-video) { grid-template-columns: 1fr 1.45fr; }
+  .hero-media:has(.hero-video) { aspect-ratio: auto; height: clamp(540px, 82vh, 780px); max-height: none; }
+  .hero-media:has(.hero-video)::before {
+    content: ""; position: absolute; inset: -40px; z-index: 0;
+    background: url("images/hero-poster.jpg") center 40% / cover no-repeat;
+    filter: blur(28px) saturate(1.05) brightness(0.92); transform: scale(1.1);
+  }
+  .hero-media .hero-video { z-index: 1; object-fit: contain; object-position: 50% 50%; }
+
   .section { padding-block: 8rem; }
   .catalog { padding-top: 4.5rem; }
   .product-grid { grid-template-columns: repeat(4, 1fr); }
