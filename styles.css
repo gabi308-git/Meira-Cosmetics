@@ -414,12 +414,24 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 /* ---------- Contact ---------- */
 .contact-grid { display: grid; gap: 3rem; }
 .contact-intro > p:not(.label) { color: var(--muted); max-width: 38ch; margin-top: 1.5rem; }
-.contact-list { margin: 0; border-top: 1px solid var(--ink); }
-.contact-list div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
-.contact-list dt { font-size: 0.85rem; font-weight: 600; color: var(--walnut); padding-top: 0.2rem; }
-.contact-list dd { margin: 0; }
-.contact-list a { text-decoration: none; border-bottom: 1px solid var(--greige); }
-.contact-list a:hover { color: var(--walnut); }
+/* Contact details as soft cards with line icons (no table lines) */
+.contact-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.contact-cards li {
+  background: var(--cream); padding: 1.25rem 1.1rem; display: grid; justify-items: start; gap: 0.2rem;
+  transition: background-color 0.25s;
+}
+.contact-cards li:has(a:hover) { background: var(--sand); }
+.contact-icon {
+  width: 40px; height: 40px; padding: 10px; margin-bottom: 0.55rem; border-radius: 50%;
+  background: var(--sage-light); fill: none; stroke: var(--sage-dark); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+}
+.contact-label { font-size: 0.8rem; font-weight: 600; color: var(--sage-dark); }
+.contact-value { font-family: var(--font-display); font-size: 1.02rem; color: var(--ink); text-decoration: none; }
+a.contact-value::after { content: ""; position: absolute; inset: 0; } /* the whole card is clickable */
+.contact-cards li { position: relative; }
+.contact-cards a:focus-visible { outline: none; }
+.contact-cards li:has(a:focus-visible) { outline: 2px solid var(--walnut); outline-offset: 2px; }
+.contact-hours { grid-column: 1 / -1; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--cream); border-top: 1px solid var(--line); padding-block: 3.5rem; text-align: center; }
