@@ -43,10 +43,10 @@ window.MEIRA_PRODUCTS = [
   { brand: 'biofor', name: 'Pearl Sun Protection', code: 'SPF 30', desc: 'קרם הגנה SPF 30 נגד קרינת UVA ו־UVB.', needs: ['הגנה מהשמש'], img: 'biofor-pearl-sun.jpg' },
 
   // ---------- 2080 ----------
-  { brand: '2080', name: 'Sunsitive', code: '50 mL', desc: 'הגנה מהשמש SPF 50 נגד UVA,‏ UVB וקרינת IR.', needs: ['הגנה מהשמש', 'הרגעה ורגישות'], img: '2080-sunsitive.webp' },
-  { brand: '2080', name: 'Sunsitive Stay Spray', code: '100 mL', desc: 'תרסיס הגנה SPF 50 נגד UVA ו־UVB.', needs: ['הגנה מהשמש'], img: '2080-stay-spray.webp' },
-  { brand: '2080', name: 'Polisher', code: '30 mL', desc: 'להבהרה, לחידוש ולאחידות העור.', needs: ['הבהרה ואחידות', 'פילינג וחידוש'], img: '2080-polisher.webp', featured: true },
-  { brand: '2080', name: 'Purifier', code: '200 mL', desc: 'לניקוי רעלים, לפילינג ולהרגעה.', needs: ['ניקוי', 'פילינג וחידוש', 'הרגעה ורגישות'], img: '2080-purifier.webp', featured: true },
+  { brand: '2080', name: 'Sunsitive', code: '50 mL', desc: 'הגנה מהשמש SPF 50 נגד UVA,‏ UVB וקרינת IR.', needs: ['הגנה מהשמש', 'הרגעה ורגישות'], img: '2080-sunsitive.jpg' },
+  { brand: '2080', name: 'Sunsitive Stay Spray', code: '100 mL', desc: 'תרסיס הגנה SPF 50 נגד UVA ו־UVB.', needs: ['הגנה מהשמש'], img: '2080-stay-spray.jpg' },
+  { brand: '2080', name: 'Polisher', code: '30 mL', desc: 'להבהרה, לחידוש ולאחידות העור.', needs: ['הבהרה ואחידות', 'פילינג וחידוש'], img: '2080-polisher.jpg', featured: true },
+  { brand: '2080', name: 'Purifier', code: '200 mL', desc: 'לניקוי רעלים, לפילינג ולהרגעה.', needs: ['ניקוי', 'פילינג וחידוש', 'הרגעה ורגישות'], img: '2080-purifier.jpg', featured: true },
 
   // ---------- Hava Zingboim ----------
   { brand: 'zingboim', name: 'Clarifying Mask', code: '', desc: 'מסכה מבהירה לעור שמן.', needs: ['עור שמן ואקנה'], img: 'zingboim-clarifying-mask.png', featured: true }
