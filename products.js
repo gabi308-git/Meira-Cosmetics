@@ -15,7 +15,7 @@
 
   // Brand chips: "הכל" + one per brand that has products
   // Fixed order (Object.keys would put the numeric key "2080" first)
-  var brandKeys = ['biofor', 'noon', '2080', 'zingboim'].filter(function (b) {
+  var brandKeys = ['noon', 'biofor', '2080', 'zingboim'].filter(function (b) {
     return products.some(function (p) { return p.brand === b; });
   });
   [''].concat(brandKeys).forEach(function (b) {
