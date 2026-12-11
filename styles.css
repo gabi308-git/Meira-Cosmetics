@@ -105,7 +105,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .wm-name { font-family: var(--font-brand); font-size: 2rem; font-weight: 300; letter-spacing: 0.12em; margin-right: -0.12em; }
 .wm-sub { font-family: var(--font-brand); font-size: 0.58rem; font-weight: 400; letter-spacing: 0.32em; color: var(--sage-dark); margin-top: 0.5rem; margin-right: -0.32em; }
 
-.nav-toggle { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; cursor: pointer; }
+.nav-toggle { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; cursor: pointer; order: -1; } /* menu button on the right, logo on the left (mobile) */
 .nav-toggle-bar, .nav-toggle-bar::before, .nav-toggle-bar::after {
   display: block; width: 24px; height: 1px; background: var(--ink); position: relative; transition: transform 0.2s, background-color 0.2s;
 }
