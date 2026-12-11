@@ -199,6 +199,8 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 .t-link:hover { color: var(--walnut); border-color: var(--walnut); }
 
 /* ---------- Products ---------- */
+.products { border-top: 1px solid var(--line); }
+.services { padding-bottom: 4rem; }
 .products-intro { color: var(--muted); max-width: 40ch; margin: 0; }
 .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 1rem; }
 .product { position: relative; display: flex; flex-direction: column; }
