@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Heebo:wght@400;500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="canonical" href="https://mebymeira.co.il/home">
-  <link rel="stylesheet" href="styles.css?v=20261211l">
+  <link rel="stylesheet" href="styles.css?v=20261211m">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -151,7 +151,10 @@
     <!-- פתיח -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-media">
-        <img src="images/hero.webp" alt="פינת טיפוח רגועה: סרום, שמן, קרם, מגבת מגולגלת, נר דולק וענפי אקליפטוס" width="1254" height="1254" fetchpriority="high">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="images/hero-poster.jpg" aria-label="מאירה סאלם בטיפולי פנים בקליניקה בהרצליה">
+          <source src="images/hero-video-mobile.mp4" type="video/mp4" media="(max-width: 699px)">
+          <source src="images/hero-video.mp4" type="video/mp4">
+        </video>
       </div>
       <div class="hero-panel">
         <p class="label">טיפולי פנים · הרצליה</p>
@@ -541,8 +544,8 @@
     <svg aria-hidden="true"><use href="#i-wa"/></svg>
   </a>
 
-  <script src="script.js?v=20261211l" defer></script>
-  <script src="products-data.js?v=20261211l" defer></script>
-  <script src="products.js?v=20261211l" defer></script>
+  <script src="script.js?v=20261211m" defer></script>
+  <script src="products-data.js?v=20261211m" defer></script>
+  <script src="products.js?v=20261211m" defer></script>
 </body>
 </html>

@@ -128,3 +128,13 @@
     if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) drop();
   });
 })();
+
+// Hero video: respect "reduce motion" (show the still frame instead of playing)
+(function () {
+  var v = document.querySelector('.hero-video');
+  if (!v) return;
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function apply() { if (mq.matches) { v.removeAttribute('autoplay'); v.pause(); } else { v.play().catch(function () {}); } }
+  apply();
+  if (mq.addEventListener) mq.addEventListener('change', apply);
+})();
