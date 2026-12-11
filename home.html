@@ -137,9 +137,9 @@
           <li><a href="#about">על מאירה</a></li>
           <li><a href="#services">טיפולים</a></li>
           <li><a href="products.html">מוצרים</a></li>
+          <li><a href="#gift">גיפט קארד</a></li>
           <li><a href="#gallery">מהאינסטגרם</a></li>
           <li><a href="#testimonials">המלצות</a></li>
-          <li><a href="#gift">גיפט קארד</a></li>
           <li><a href="#contact" class="nav-cta">קביעת ייעוץ</a></li>
         </ul>
       </nav>
@@ -351,6 +351,63 @@
       </div>
     </section>
 
+    <!-- גיפט קארד: the card preview updates live from the form, and the order is sent to Meira on WhatsApp (script.js) -->
+    <section class="section gift-section" id="gift" aria-labelledby="gift-title">
+      <div class="container gift-grid">
+        <div class="gift-intro">
+          <p class="label">גיפט קארד</p>
+          <h2 id="gift-title">מתנה שמרגישים על העור</h2>
+          <p class="gift-lead">גיפט קארד דיגיטלי ממותג, למימוש בטיפול פנים או במוצרים בקליניקה. בוחרות סכום, כותבות הקדשה, ומאירה שולחת את הכרטיס המעוצב ישירות אלייך או למי שתבחרי.</p>
+
+          <form class="gift-form" id="gift-form" novalidate>
+            <fieldset class="gift-field">
+              <legend>סכום</legend>
+              <div class="chip-row gift-amounts" id="gift-amounts"></div>
+              <label class="gift-other" id="gift-other-wrap" hidden>
+                <span class="visually-hidden">סכום אחר בשקלים</span>
+                <input type="number" id="gift-other" inputmode="numeric" min="100" max="5000" step="50" placeholder="סכום בשקלים">
+              </label>
+            </fieldset>
+            <label class="gift-field">
+              <span>למי המתנה?</span>
+              <input type="text" id="gift-to" maxlength="30" autocomplete="off" placeholder="שם המקבלת" required>
+            </label>
+            <label class="gift-field">
+              <span>ממי?</span>
+              <input type="text" id="gift-from" maxlength="30" autocomplete="name" placeholder="השם שלך">
+            </label>
+            <label class="gift-field">
+              <span>הקדשה אישית <small>(לא חובה)</small></span>
+              <textarea id="gift-note" rows="2" maxlength="140" placeholder="מגיע לך רגע רק בשבילך…"></textarea>
+            </label>
+            <p class="gift-error" id="gift-error" role="alert" hidden></p>
+            <button class="btn btn-dark gift-submit" type="submit">להזמנת הגיפט קארד בוואטסאפ</button>
+            <p class="gift-note">מאירה תחזור אלייך בוואטסאפ לתשלום ולשליחת הכרטיס.</p>
+          </form>
+        </div>
+
+        <!-- The card itself (original design, brand colours) -->
+        <div class="gift-stage" aria-hidden="true">
+          <div class="gift-card" id="gift-card">
+            <svg class="gift-sprig"><use href="#sprig"/></svg>
+            <div class="gc-top">
+              <span class="gc-kicker">GIFT CARD</span>
+              <span class="gc-amount" id="gc-amount">₪500</span>
+            </div>
+            <div class="gc-brand">
+              <span class="gc-me">ME</span>
+              <span class="gc-sub">SKIN AND SOUL CARE</span>
+            </div>
+            <div class="gc-bottom">
+              <span class="gc-to"><small>עבור</small> <b id="gc-to">מישהי מיוחדת</b></span>
+              <span class="gc-from" id="gc-from-wrap" hidden><small>מאת</small> <b id="gc-from"></b></span>
+            </div>
+          </div>
+          <p class="gc-note-preview" id="gc-note" hidden></p>
+        </div>
+      </div>
+    </section>
+
     <!-- איך זה עובד -->
     <section class="section process" id="process" aria-labelledby="process-title">
       <div class="container">
@@ -412,63 +469,6 @@
             </figure>
           </li>
         </ul>
-      </div>
-    </section>
-
-    <!-- גיפט קארד: the card preview updates live from the form, and the order is sent to Meira on WhatsApp (script.js) -->
-    <section class="section gift-section" id="gift" aria-labelledby="gift-title">
-      <div class="container gift-grid">
-        <div class="gift-intro">
-          <p class="label">גיפט קארד</p>
-          <h2 id="gift-title">מתנה שמרגישים על העור</h2>
-          <p class="gift-lead">גיפט קארד דיגיטלי ממותג, למימוש בטיפול פנים או במוצרים בקליניקה. בוחרות סכום, כותבות הקדשה, ומאירה שולחת את הכרטיס המעוצב ישירות אלייך או למי שתבחרי.</p>
-
-          <form class="gift-form" id="gift-form" novalidate>
-            <fieldset class="gift-field">
-              <legend>סכום</legend>
-              <div class="chip-row gift-amounts" id="gift-amounts"></div>
-              <label class="gift-other" id="gift-other-wrap" hidden>
-                <span class="visually-hidden">סכום אחר בשקלים</span>
-                <input type="number" id="gift-other" inputmode="numeric" min="100" max="5000" step="50" placeholder="סכום בשקלים">
-              </label>
-            </fieldset>
-            <label class="gift-field">
-              <span>למי המתנה?</span>
-              <input type="text" id="gift-to" maxlength="30" autocomplete="off" placeholder="שם המקבלת" required>
-            </label>
-            <label class="gift-field">
-              <span>ממי?</span>
-              <input type="text" id="gift-from" maxlength="30" autocomplete="name" placeholder="השם שלך">
-            </label>
-            <label class="gift-field">
-              <span>הקדשה אישית <small>(לא חובה)</small></span>
-              <textarea id="gift-note" rows="2" maxlength="140" placeholder="מגיע לך רגע רק בשבילך…"></textarea>
-            </label>
-            <p class="gift-error" id="gift-error" role="alert" hidden></p>
-            <button class="btn btn-dark gift-submit" type="submit">להזמנת הגיפט קארד בוואטסאפ</button>
-            <p class="gift-note">מאירה תחזור אלייך בוואטסאפ לתשלום ולשליחת הכרטיס.</p>
-          </form>
-        </div>
-
-        <!-- The card itself (original design, brand colours) -->
-        <div class="gift-stage" aria-hidden="true">
-          <div class="gift-card" id="gift-card">
-            <svg class="gift-sprig"><use href="#sprig"/></svg>
-            <div class="gc-top">
-              <span class="gc-kicker">GIFT CARD</span>
-              <span class="gc-amount" id="gc-amount">₪500</span>
-            </div>
-            <div class="gc-brand">
-              <span class="gc-me">ME</span>
-              <span class="gc-sub">SKIN AND SOUL CARE</span>
-            </div>
-            <div class="gc-bottom">
-              <span class="gc-to"><small>עבור</small> <b id="gc-to">מישהי מיוחדת</b></span>
-              <span class="gc-from" id="gc-from-wrap" hidden><small>מאת</small> <b id="gc-from"></b></span>
-            </div>
-          </div>
-          <p class="gc-note-preview" id="gc-note" hidden></p>
-        </div>
       </div>
     </section>
 

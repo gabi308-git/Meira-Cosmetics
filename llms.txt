@@ -34,5 +34,5 @@ Meira Salem is a professional cosmetician (facial skin-care specialist), aromath
 
 ## עמודים
 
-- [דף הבית](https://mebymeira.co.il/home): על מאירה, טיפולים, איך זה עובד, המלצות לקוחות, גיפט קארד ויצירת קשר
+- [דף הבית](https://mebymeira.co.il/home): על מאירה, טיפולים, איך זה עובד, המוצרים, גיפט קארד, איך זה עובד, המלצות לקוחות ויצירת קשר
 - [כל המוצרים](https://mebymeira.co.il/products.html): קטלוג המוצרים עם חיפוש לפי מותג, רכיב ומטרה (פיגמנטציה, אקנה, אנטי-אייג׳ינג ועוד)
