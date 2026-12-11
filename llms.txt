@@ -35,4 +35,4 @@ Meira is a professional cosmetician (facial skin-care specialist), aromatherapis
 ## עמודים
 
 - [דף הבית](https://mebymeira.co.il/home): על מאירה, טיפולים, איך זה עובד, המלצות לקוחות, שאלות נפוצות ויצירת קשר
-- [כל המוצרים](https://mebymeira.co.il/products.html): קטלוג המוצרים עם חיפוש לפי מותג, רכיב ופתרון לעור (פיגמנטציה, אקנה, אנטי-אייג׳ינג ועוד)
+- [כל המוצרים](https://mebymeira.co.il/products.html): קטלוג המוצרים עם חיפוש לפי מותג, רכיב ומטרה (פיגמנטציה, אקנה, אנטי-אייג׳ינג ועוד)
