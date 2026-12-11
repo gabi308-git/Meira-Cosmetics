@@ -28,14 +28,20 @@
     '<div class="pd-body">' +
       '<p class="product-brand" id="pd-brand"></p>' +
       '<h2 id="pd-name" dir="ltr"></h2>' +
-      '<p class="pd-code" id="pd-code" dir="ltr"></p>' +
+      '<div class="pd-meta">' +
+        '<p class="pd-code" id="pd-code" dir="ltr"></p>' +
+        '<p class="pd-price" id="pd-price" hidden></p>' +
+      '</div>' +
       '<p class="pd-desc" id="pd-desc"></p>' +
       '<div class="pd-actives" id="pd-actives-wrap">' +
         '<h3 class="pd-sub">רכיבים פעילים</h3>' +
         '<p id="pd-actives"></p>' +
       '</div>' +
       '<ul class="pd-needs" id="pd-needs" aria-label="מתאים ל"></ul>' +
-      '<a class="btn btn-dark" id="pd-wa" href="https://wa.link/dj3btv" target="_blank" rel="noopener">לשאלה על המוצר בוואטסאפ</a>' +
+      '<div class="pd-actions">' +
+        '<a class="btn btn-dark" id="pd-buy" target="_blank" rel="noopener" hidden>לרכישה</a>' +
+        '<a class="btn btn-dark" id="pd-wa" href="https://wa.link/dj3btv" target="_blank" rel="noopener">לשאלה על המוצר בוואטסאפ</a>' +
+      '</div>' +
     '</div>';
   document.body.appendChild(dialog);
 
@@ -56,7 +62,19 @@
     document.getElementById('pd-actives').textContent = actives.join(' · ');
     // WhatsApp with a ready-made message about this product
     var msg = 'היי מאירה, אשמח לקבל פרטים על ' + p.name + ' של ' + (WA_BRAND[p.brand] || brands[p.brand]);
-    document.getElementById('pd-wa').href = 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(msg);
+    var wa = document.getElementById('pd-wa');
+    wa.href = 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(msg);
+    // Price + "buy" button (Grow payment page), only for products that have them in products-data.js
+    var price = document.getElementById('pd-price');
+    price.hidden = !p.price;
+    price.textContent = p.price ? '₪' + p.price : '';
+    var buy = document.getElementById('pd-buy');
+    var canBuy = typeof p.buy === 'string' && /^https:\/\//.test(p.buy);
+    buy.hidden = !canBuy;
+    if (canBuy) buy.href = p.buy; else buy.removeAttribute('href');
+    wa.textContent = canBuy ? 'שאלה בוואטסאפ' : 'לשאלה על המוצר בוואטסאפ';
+    wa.classList.toggle('btn-dark', !canBuy);
+    wa.classList.toggle('btn-outline', canBuy);
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
   }

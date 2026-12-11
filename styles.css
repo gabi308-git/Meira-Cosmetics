@@ -468,3 +468,15 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
   .filter-block .chip-row { padding-bottom: 0.9rem; }
   .filter-toggle[aria-expanded="false"] + .chip-row { display: none; }
 }
+
+/* ---------- Product pop-up: price + "buy" (Grow) button ---------- */
+.btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.btn-outline:hover { background: var(--ink); color: var(--cream); }
+.pd-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.pd-price { margin: 0.15rem 0 0; font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; }
+.pd-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pd-actions [hidden], .pd-price[hidden] { display: none; }
+.pd-actions .btn { flex: 1 1 auto; padding-inline: 1.2rem; }
+/* side by side, also on mobile, so the pop-up still fits without scrolling */
+.pd-body .pd-actions .btn { width: auto; flex: 1 1 0; min-height: 48px; padding-inline: 0.75rem; white-space: nowrap; }
+.pd-actions .btn-outline { padding-block: calc(0.7rem - 1px); }

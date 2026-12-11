@@ -1,6 +1,10 @@
-// The clinic's product list (taken from the shelf photos). No prices are shown on the site.
+// The clinic's product list (taken from the shelf photos).
 // featured: true  -> also shown on the home page as "רב מכר" (best sellers), 2 per supplier, mixed order.
 // tag: optional label shown on the card (from the shelf display signs).
+// price: optional, in shekels (e.g. price: 280). Shown in the pop-up only when set.
+// buy:   optional Grow payment link for this product (copied from the Grow dashboard, must start with https://).
+//        When set, the pop-up shows a "לרכישה" button that opens the Grow payment page. Without it only WhatsApp is shown.
+//        Example: { brand: 'noon', name: '...', ..., price: 280, buy: 'https://...' }
 window.MEIRA_BRANDS = {
   noon:     'NOON Aesthetics',
   biofor:   'ביופור · BIOFOR',
