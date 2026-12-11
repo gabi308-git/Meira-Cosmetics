@@ -4,7 +4,7 @@
   var products = window.MEIRA_PRODUCTS || [];
   var brands = window.MEIRA_BRANDS || {};
   var WA_PHONE = '972543070902';  // 054-307-0902
-  var WA_BRAND = { noon: 'NOON Aesthetics', biofor: 'ביופור', '2080': '2080', zingboim: 'חוה זינגבוים' };
+  var WA_BRAND = { noon: 'NOON Aesthetics', biofor: 'ביופור', '2080': '2080' };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -82,7 +82,7 @@
   var state = { brand: '', need: '', text: '' };
 
   // Brand chips in a fixed order (Object.keys would put the numeric key "2080" first)
-  var brandKeys = ['noon', 'biofor', '2080', 'zingboim'].filter(function (b) {
+  var brandKeys = ['noon', 'biofor', '2080'].filter(function (b) {
     return products.some(function (p) { return p.brand === b; });
   });
   [''].concat(brandKeys).forEach(function (b) {
@@ -130,6 +130,36 @@
   });
   q.addEventListener('input', function () { state.text = q.value.trim().toLowerCase(); render(); });
 
+  // ---------- Collapsible filters (mobile only) ----------
+  // Closed by default on mobile so the products show right away; the title shows the current choice.
+  // On desktop the filters are always open and the title is just a label.
+  var mobile = window.matchMedia('(max-width: 699px)');
+  var toggles = document.querySelectorAll('.filter-toggle');
+  function setOpen(t, open) { t.setAttribute('aria-expanded', String(open)); }
+  function syncToggles() {
+    toggles.forEach(function (t) {
+      setOpen(t, !mobile.matches);
+      t.tabIndex = mobile.matches ? 0 : -1;
+    });
+  }
+  toggles.forEach(function (t) {
+    t.addEventListener('click', function () {
+      if (mobile.matches) setOpen(t, t.getAttribute('aria-expanded') !== 'true');
+    });
+  });
+  // After picking a brand or purpose on mobile, close that filter so the results are in view
+  [chipRow, needRow].forEach(function (row) {
+    row.addEventListener('click', function (e) {
+      if (!mobile.matches || !e.target.closest('.chip')) return;
+      var t = row.parentNode.querySelector('.filter-toggle');
+      setOpen(t, false);
+    });
+  });
+  if (mobile.addEventListener) mobile.addEventListener('change', syncToggles);
+  syncToggles();
+  var brandValue = document.getElementById('brand-value');
+  var needValue = document.getElementById('need-value');
+
   function matches(p) {
     if (state.brand && p.brand !== state.brand) return false;
     if (state.need && p.needs.indexOf(state.need) === -1) return false;
@@ -172,6 +202,8 @@
     });
     count.textContent = shown === products.length ? products.length + ' מוצרים' : 'מוצגים ' + shown + ' מתוך ' + products.length + ' מוצרים';
     empty.hidden = shown !== 0;
+    brandValue.textContent = state.brand ? brands[state.brand] : '';
+    needValue.textContent = state.need;
   }
 
   render();

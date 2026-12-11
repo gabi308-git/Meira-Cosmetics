@@ -4,8 +4,7 @@
 window.MEIRA_BRANDS = {
   noon:     'NOON Aesthetics',
   biofor:   'ביופור · BIOFOR',
-  '2080':   '2080',
-  zingboim: 'חוה זינגבוים'
+  '2080':   '2080'
 };
 
 window.MEIRA_PRODUCTS = [
@@ -56,6 +55,4 @@ window.MEIRA_PRODUCTS = [
   { brand: '2080', name: 'Sunsitive', code: '50 mL', desc: 'קרם הגנה SPF 50 מפני UVA,‏ UVB ו־IR, במרקם קליל במיוחד שלא משאיר גוון לבן. עם נוגדי חמצון ורכיבי לחות, ומשמש כבסיס מצוין לאיפור. נבדק דרמטולוגית, היפואלרגני.', actives: ['אלנטואין', 'ביסבולול', 'תה ירוק', 'אלוורה'], needs: ['הגנה מהשמש'], img: '2080-sunsitive.jpg' },
   { brand: '2080', name: 'Sunsitive Stay Spray', code: '100 mL', desc: 'תרסיס הגנה SPF 50 שמקבע את האיפור ומחזק את ההגנה לאורך היום.', needs: ['הגנה מהשמש'], img: '2080-stay-spray.jpg' },
 
-  // ---------- Hava Zingboim (source: havazingboim.co.il) ----------
-  { brand: 'zingboim', name: 'Clarifying Mask', code: '60 mL', desc: 'מסכה מטהרת לעור שמן: מסכה טיפולית אנטי־דלקתית לאיזון, טיהור והרגעת העור, בלי לייבש. משאירה את העור רך, רענן ומאוזן.', actives: ['אבץ', 'אוריאה', 'תמצית שיח אברהם', 'חומצה הידרוקסית דקנואית'], needs: ['עור שמן', 'רגישות ואדמומיות'], img: 'zingboim-clarifying-mask.png', tag: 'רב מכר', featured: true }
 ];
