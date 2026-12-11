@@ -206,7 +206,6 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 /* ---------- Products ---------- */
 .products { background: var(--sage-light); }
 .products .product-img { background: var(--paper); }
-.products-head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
 .products .section-head .products-intro { margin-top: 0.75rem; }
 .products-intro { color: var(--muted); max-width: 40ch; margin: 0; }
 .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 1rem; }
@@ -427,21 +426,24 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 @media (max-width: 699px) {
   /* keep the bottle inside its box so it never covers the product name */
   .pd-img img { width: auto; height: auto; max-width: 86%; max-height: calc(min(26vh, 220px) * 0.86); }
-  /* the header button moves into the empty cell next to the last best seller */
-  .products-head-actions { display: none; }
   /* WhatsApp button: full width, so it is centered under the text */
   .pd-body .btn { display: flex; width: 100%; }
 }
-.product-more-cell { display: none; }
-@media (max-width: 699px) {
-  .product-more-cell { display: block; grid-column: 1 / -1; margin-top: -1rem; }
-  .product-more-tile {
-    min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 0.6rem;
-    background: var(--ink); color: var(--cream); text-decoration: none;
-    font-family: var(--font-display); font-weight: 500; font-size: 1.05rem;
-  }
-  .product-more-tile span { font-size: 1.3rem; line-height: 1; }
-  .product-more-tile:hover, .product-more-tile:focus-visible { background: var(--sage-dark); }
+/* "All products" button inside the best-sellers grid (the header button was removed).
+   Mobile + tablet: full-width strip under the products. Desktop (4 columns): a square tile in row 2, next to the last best seller. */
+.product-more-cell { grid-column: 1 / -1; margin-top: -1rem; }
+.product-more-tile {
+  min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  background: var(--ink); color: var(--cream); text-decoration: none;
+  font-family: var(--font-display); font-weight: 500; font-size: 1.05rem;
+}
+.product-more-tile span { font-size: 1.3rem; line-height: 1; }
+.product-more-tile:hover, .product-more-tile:focus-visible { background: var(--sage-dark); }
+@media (min-width: 1000px) {
+  .product-more-cell { grid-column: auto; margin-top: 0; }
+  .product-more-tile { aspect-ratio: 1; flex-direction: column; font-size: 1.2rem; }
+  .product-more-tile span { font-size: 1.6rem; transition: transform 0.25s; }
+  .product-more-tile:hover span { transform: translateX(-4px); }
 }
 
 /* ---------- Catalog filters: collapsible on mobile ---------- */
