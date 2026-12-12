@@ -9,6 +9,8 @@ Every piece of social content for Meira follows this file. Do not invent new col
 
 The brand is the same as the website https://mebymeira.co.il (repo `gabi308-git/Meira-Cosmetics`). If the site's `styles.css` and this file disagree, the site wins: update this file.
 
+A browsable copy of this system (tokens, brand book, cover) lives on claude.ai as the "Meira Cosmetics" design system: https://claude.ai/artifact/UJS5RTY6T6n6MiSLLLYTmL (slug `dd15d778-f0ba-4c2c-a6fc-692f9a6ad7db`). When you change colours, fonts or rules here, update it too.
+
 ## 1. Brand in one line
 A boutique facial-treatment clinic in Herzliya. Calm, warm, professional, personal. Meira Salem, cosmetician, social worker (עו״ס) and aromatherapist. Tagline: **"קשובה לעור שלך."** Logo lockup: **ME / SKIN AND SOUL CARE**.
 
