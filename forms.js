@@ -483,7 +483,12 @@
       });
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j || !j.ok) throw new Error('save failed');
-      paint('<p class="done-ok">הטופס נחתם ונשלח אליי. אין צורך לעשות שום דבר נוסף.</p><div class="done-actions">' + dl + '</div>', 'הטופס נשלח ✓');
+      var waBtn = canShare
+        ? '<button type="button" class="btn btn-dark" id="share-btn"><svg aria-hidden="true"><use href="#i-wa"/></svg>שליחה גם בוואטסאפ</button>'
+        : '<a class="btn btn-outline" href="' + url + '" download="' + esc(fname) + '">1. הורדת ה-PDF</a><a class="btn btn-dark" href="' + waUrl + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>2. פתיחת וואטסאפ למאירה</a>';
+      paint('<p class="done-ok">הטופס נחתם ונשלח אליי.</p>' +
+        '<p>רוצה לשלוח לי אותו גם בוואטסאפ? ' + (canShare ? 'לוחצים על הכפתור, בוחרים <strong>WhatsApp</strong> ואז את <strong>מאירה</strong>.' : 'מורידים את הקובץ, פותחים וואטסאפ ומצרפים אותו.') + '</p>' +
+        '<div class="done-actions">' + waBtn + (canShare ? dl : '') + '</div>', 'הטופס נשלח ✓');
       show();
     }).catch(function () {
       paint(manualHtml('הטופס מוכן, אבל השליחה האוטומטית לא הצליחה (אולי בגלל החיבור לאינטרנט).'), 'עוד צעד קטן');
