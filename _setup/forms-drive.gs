@@ -39,7 +39,7 @@ function doPost(e) {
         '<p>הקובץ מצורף, ונשמר גם בדרייב: <a href="' + file.getUrl() + '">' + name + '</a></p></div>',
       attachments: [blob]
     });
-    return json_({ ok: true });
+    return json_({ ok: true, url: file.getUrl() });
   } catch (err) {
     return json_({ ok: false });
   }

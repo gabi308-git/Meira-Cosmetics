@@ -483,12 +483,12 @@
       });
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j || !j.ok) throw new Error('save failed');
-      var waBtn = canShare
-        ? '<button type="button" class="btn btn-dark" id="share-btn"><svg aria-hidden="true"><use href="#i-wa"/></svg>שליחה גם בוואטסאפ</button>'
-        : '<a class="btn btn-outline" href="' + url + '" download="' + esc(fname) + '">1. הורדת ה-PDF</a><a class="btn btn-dark" href="' + waUrl + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>2. פתיחת וואטסאפ למאירה</a>';
+      // WhatsApp message to Meira with a link to the signed form in her Drive (only she can open it): no download, no attaching
+      var waLinkText = 'היי מאירה, מילאתי וחתמתי על ' + F.title + '. שם: ' + d.person.firstName + ' ' + d.person.lastName + (j.url ? '. הטופס החתום: ' + j.url : '.');
+      var waLink = 'https://wa.me/' + B.wa + '?text=' + encodeURIComponent(waLinkText);
       paint('<p class="done-ok">הטופס נחתם ונשלח אליי.</p>' +
-        '<p>רוצה לשלוח לי אותו גם בוואטסאפ? ' + (canShare ? 'לוחצים על הכפתור, בוחרים <strong>WhatsApp</strong> ואז את <strong>מאירה</strong>.' : 'מורידים את הקובץ, פותחים וואטסאפ ומצרפים אותו.') + '</p>' +
-        '<div class="done-actions">' + waBtn + (canShare ? dl : '') + '</div>', 'הטופס נשלח ✓');
+        '<p>רוצה לעדכן אותי גם בוואטסאפ? לוחצים על הכפתור, ההודעה עם הטופס החתום כבר מוכנה, ונשאר רק ללחוץ שליחה.</p>' +
+        '<div class="done-actions"><a class="btn btn-dark" href="' + waLink + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>שליחה בוואטסאפ למאירה</a>' + dl + '</div>', 'הטופס נשלח ✓');
       show();
     }).catch(function () {
       paint(manualHtml('הטופס מוכן, אבל השליחה האוטומטית לא הצליחה (אולי בגלל החיבור לאינטרנט).'), 'עוד צעד קטן');
