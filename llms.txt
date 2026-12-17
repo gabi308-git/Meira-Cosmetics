@@ -11,7 +11,7 @@ Meira Salem is a professional cosmetician (facial skin-care specialist), aromath
 - אינסטגרם: https://www.instagram.com/me_by_meira/
 - מיקום: הרצליה
 - שעות פעילות: א׳–ה׳ 09:00–19:00, ו׳ 09:00–13:00
-- אתר: https://mebymeira.co.il/home
+- אתר: https://mebymeira.co.il/
 
 ## טיפולים
 
@@ -22,7 +22,7 @@ Meira Salem is a professional cosmetician (facial skin-care specialist), aromath
 - טיפולי IPL: טכנולוגיית אור לכתמים, נימים ומרקם העור
 - טיפול פנים ארומתרפי: ניקוי עמוק, עיסוי פנים ושמנים ארומתרפיים
 - התאמת שגרת טיפוח ביתית ומוצרים מקצועיים
-- גיפט קארד דיגיטלי ממותג, למימוש בטיפולים או במוצרים בקליניקה. מזמינים בוואטסאפ: https://mebymeira.co.il/home#gift
+- גיפט קארד דיגיטלי ממותג, למימוש בטיפולים או במוצרים בקליניקה. מזמינים בוואטסאפ: https://mebymeira.co.il/#gift
 
 ## מוצרים מקצועיים בקליניקה
 
@@ -34,5 +34,5 @@ Meira Salem is a professional cosmetician (facial skin-care specialist), aromath
 
 ## עמודים
 
-- [דף הבית](https://mebymeira.co.il/home): קצת עליי (על מאירה), טיפולים, איך זה עובד, המוצרים, גיפט קארד, איך זה עובד, המלצות לקוחות ויצירת קשר
+- [דף הבית](https://mebymeira.co.il/): קצת עליי (על מאירה), טיפולים, איך זה עובד, המוצרים, גיפט קארד, איך זה עובד, המלצות לקוחות ויצירת קשר
 - [כל המוצרים](https://mebymeira.co.il/products.html): קטלוג המוצרים עם חיפוש לפי מותג, רכיב ומטרה (פיגמנטציה, אקנה, אנטי-אייג׳ינג ועוד)
