@@ -13,7 +13,7 @@ window.MEIRA_FORMS = (function () {
     wa: '972543070902',
     device: 'Forma Light',
     // Automatic sending: URL of the Google Apps Script web app (see _setup/README-forms.md). Empty = client sends the PDF herself.
-    endpoint: '',
+    endpoint: 'https://script.google.com/macros/s/AKfycbzQkECHndlbOqYcu9oDZI7G0_e1jkYcjZdYxNtY6wZxX9kkIaOgHkIom-Uw6fVFeOOKZw/exec',
     // Meira's email for the "send by email" button on computers (used only when there is no endpoint)
     email: ''
   };
