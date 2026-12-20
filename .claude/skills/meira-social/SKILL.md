@@ -51,6 +51,7 @@ Scale for 1080px-wide canvases: headline 84–110px, subhead 44–52px, body 38�
 | post | 1080×1350 (4:5) | Default for feed posts and carousels. The profile grid crops to 3:4, so keep text 60px from top and bottom |
 | square | 1080×1080 | Only when asked |
 | story | 1080×1920 (9:16) | Stories and Reels covers. Keep text out of the top 250px and bottom 340px. For a Reels cover, keep the key text inside the central 1080×1350 too |
+| gbp | 1200×900 (4:3) | Google Business Profile post image. Keep key text away from the edges; Google may crop slightly |
 
 Margins: 96px on the sides (post/square), 110px on story. Carousels: 3–8 slides, slide 1 hooks, the last slide is the CTA. A small page counter (`2/6`) sits bottom-left.
 
@@ -110,6 +111,6 @@ Spec format:
   ]
 }
 ```
-Layouts: `cover` (full photo and headline), `tip` (number, headline, body), `treatment` (photo top, text below), `quote`, `statement` (big centred line), `cta` (ink end slide). Any slide can override `theme`. `format`: `post`, `square`, `story`.
+Layouts: `cover` (full photo and headline), `tip` (number, headline, body), `treatment` (photo top, text below), `quote`, `statement` (big centred line), `cta` (ink end slide). Any slide can override `theme`. `format`: `post`, `square`, `story`, `gbp`.
 
 When finished, show the PNGs to the user and give the caption and hashtags as text next to them.

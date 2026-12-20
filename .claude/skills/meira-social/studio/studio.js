@@ -17,7 +17,8 @@
   var FORMATS = {
     post:   { w: 1080, h: 1350, m: 96, top: 110, bottom: 110 },
     square: { w: 1080, h: 1080, m: 96, top: 96,  bottom: 96 },
-    story:  { w: 1080, h: 1920, m: 110, top: 270, bottom: 360 }
+    story:  { w: 1080, h: 1920, m: 110, top: 270, bottom: 360 },
+    gbp:    { w: 1200, h: 900,  m: 90,  top: 80,  bottom: 80 }
   };
   var F = { head: 'Heebo', body: 'Assistant', brand: 'Montserrat' };
   var SPRIG = [
